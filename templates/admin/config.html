@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}캘린더 설정{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4">⚙️ 캘린더 설정</h1>
+    
+    {% if request.query_params.get('saved') %}
+    <div class="alert alert-success">
+        ✅ 설정이 저장되었습니다.
+    </div>
+    {% endif %}
+    
+    <div class="card shadow">
+        <div class="card-body">
+            <form method="post" action="/admin/calendar/config">
+                <div class="mb-3">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" name="use_holiday_api" value="true" id="use_holiday_api" {% if config.use_holiday_api %}checked{% endif %}>
+                        <label class="form-check-label" for="use_holiday_api">
+                            <strong>공휴일 API 사용</strong>
+                        </label>
+                    </div>
+                    <small class="text-muted">한국천문연구원 공휴일 정보 API 사용</small>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">공휴일 API 키</label>
+                    <input type="text" class="form-control" name="holiday_api_key" value="{{ config.holiday_api_key or '' }}" placeholder="API 키를 입력하세요">
+                    <small class="text-muted">
+                        <a href="https://www.data.go.kr/" target="_blank">공공데이터포털</a>에서 발급받으세요.
+                    </small>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">기본 뷰</label>
+                    <select class="form-select" name="default_view">
+                        <option value="month" {% if config.default_view == 'month' %}selected{% endif %}>월간</option>
+                        <option value="week" {% if config.default_view == 'week' %}selected{% endif %}>주간</option>
+                        <option value="day" {% if config.default_view == 'day' %}selected{% endif %}>일간</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">주 시작일</label>
+                    <select class="form-select" name="start_day">
+                        <option value="0" {% if config.start_day == 0 %}selected{% endif %}>일요일</option>
+                        <option value="1" {% if config.start_day == 1 %}selected{% endif %}>월요일</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">저장</button>
+                <a href="/admin/calendar/events" class="btn btn-secondary">일정 관리</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

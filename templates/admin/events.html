@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}일정 관리{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4">📅 일정 관리</h1>
+    
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 80px;">ID</th>
+                            <th>제목</th>
+                            <th style="width: 150px;">시작일</th>
+                            <th style="width: 100px;">작성자</th>
+                            <th style="width: 100px;">공개</th>
+                            <th style="width: 100px;">관리</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for event in events %}
+                        <tr>
+                            <td>{{ event.id }}</td>
+                            <td>
+                                <span style="display: inline-block; width: 10px; height: 10px; background: {{ event.color }}; border-radius: 50%;"></span>
+                                {{ event.title }}
+                            </td>
+                            <td>{{ event.start_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>{{ event.mb_id }}</td>
+                            <td>
+                                {% if event.is_public %}
+                                <span class="badge bg-success">공개</span>
+                                {% else %}
+                                <span class="badge bg-secondary">비공개</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form method="post" action="/admin/calendar/event/delete/{{ event.id }}" style="display: inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('삭제하시겠습니까?')">삭제</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center">등록된 일정이 없습니다.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="text-center mt-3">
+                <a href="/calendar" class="btn btn-primary" target="_blank">
+                    <i class="bi bi-calendar"></i> 캘린더 보기
+                </a>
+                <a href="/admin/calendar/config" class="btn btn-secondary">
+                    <i class="bi bi-gear"></i> 설정
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
